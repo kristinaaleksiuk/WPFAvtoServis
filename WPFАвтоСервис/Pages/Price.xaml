@@ -9,9 +9,19 @@
       Title="Price">
 
     <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/Pages/картинка.jpg"/>
+        </Grid.Background>
         <Button Content="Далее" Click="B_click" Margin="350,247,350,63"/>
-        <Label FontSize="20" Content="Проверьте выбранные опции и конфигурацию"  Margin="250,27,250,283"/>
+        <Label FontSize="20" Content="Проверьте выбранные опции и конфигурацию"  Margin="270,0,54,310" Background="White">
+            <Label.Foreground>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="Black"/>
+                    <GradientStop Color="Black" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Foreground>
+        </Label>
         <TextBlock Name="Opt"  Text="Опции" Margin="430,75,170,175"></TextBlock>
-        <TextBlock Name="konf"  Text="Конфигурация" Margin="170,75,430,175"></TextBlock>
+        <TextBlock Name="konf"  Text="Конфигурация" Margin="170,75,430,175" Background="White"></TextBlock>
     </Grid>
 </Page>

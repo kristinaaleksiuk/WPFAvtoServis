@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WPFАвтоСервис.Pages;
 
 namespace WPFАвтоСервис
 {
@@ -31,7 +32,7 @@ namespace WPFАвтоСервис
             Info.MVobj = MVobj;
             Info.MVobj.AddGoida();
             Frame MF = Info.MVobj.MainFrame;
-            PriceCore.price();
+            PriceCore.Price();
             if (MF.CanGoForward)
             {
                 MF.GoForward();

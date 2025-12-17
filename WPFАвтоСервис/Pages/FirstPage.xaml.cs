@@ -13,44 +13,44 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace WPFАвтоСервис.Pages
+namespace WPFАвтоСервис
 {
     /// <summary>
-    /// Логика взаимодействия для FinalPage.xaml
+    /// Логика взаимодействия для Page1.xaml
     /// </summary>
-    public partial class FinalPage : Page
+    public partial class FirstPage : Page
     {
-        public FinalPage()
+        public FirstPage()
         {
             InitializeComponent();
         }
 
-        private void TextBox_OnPreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            e.Handled = !char.IsDigit(e.Text[0]);
-
-        }
         private void B_click(object sender, RoutedEventArgs e)
         {
+            MainWindow MVobj = (MainWindow)Window.GetWindow(this);
+            Info.MVobj = MVobj;
+            Info.MVobj.AddGoida();
+            Frame MF = Info.MVobj.MainFrame;
+            PriceCore.price();
+            if (MF.CanGoForward)
+            {
+                MF.GoForward();
+                return;
+            }
+            NavigationService.Navigate(new SecondPage());
 
-            Info.show();
-            Application.Current.Shutdown();
         }
 
-        private void Name_TextChanged(object sender, TextChangedEventArgs e)
+        private void ToggleButton_OnChecked(object sender, RoutedEventArgs e)
         {
-            TextBox TxtBox = (TextBox)sender;
-            if (Info.all_complited())
-            {
-                if (Name.Text.Length > 0 && Phone.Text.Length > 0 && email.Text.Length > 0)
-                {
-                    Info.email = email.Text;
-                    Info.phone = Phone.Text;
-                    Info.fio = Name.Text;
-                    Btn.IsEnabled = true;
-                }
-                else { Btn.IsEnabled = false; }
-            }
+            RadioButton rb = (RadioButton)sender;
+            Info.model = rb.Content.ToString();
+        }
+
+        private void ToggleButton_OnChecked_2(object sender, RoutedEventArgs e)
+        {
+            RadioButton rb = (RadioButton)sender;
+            Info.engine = rb.Content.ToString();
         }
     }
 }

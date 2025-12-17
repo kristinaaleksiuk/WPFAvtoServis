@@ -8,9 +8,20 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Page">
     <Grid>
-        <Button Content="Далее" Click="B_click" Margin="350,247,350,63"/>
-        <Label FontSize="20" Content="Проверьте выбранные опции и конфигурацию"  Margin="250,27,250,283"/>
-        <TextBlock Name="Opt"  Text="Опции" Margin="430,75,170,175"></TextBlock>
-        <TextBlock Name="konf"  Text="Конфигурация" Margin="170,75,430,175"></TextBlock>
+        <Grid.Background>
+            <ImageBrush ImageSource="/картинка.jpg"/>
+        </Grid.Background>
+        <Button Content="Далее" Click="B_click" Margin="350,247,326,156"/>
+        <Label FontSize="20" Content="Проверьте выбранные опции и конфигурацию"  Margin="250,27,103,380" Background="White"/>
+        <TextBlock Name="Opt"  Text="Опции" Margin="485,139,221,282" Background="White" RenderTransformOrigin="0.5,0.5" FontSize="20">
+            <TextBlock.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="-0.561"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </TextBlock.RenderTransform></TextBlock>
+        <TextBlock Name="konf"  Text="Конфигурация" Margin="283,126,370,281" Background="White" FontSize="20"></TextBlock>
     </Grid>
 </Page>

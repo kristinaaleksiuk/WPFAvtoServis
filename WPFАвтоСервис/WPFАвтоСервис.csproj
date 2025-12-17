@@ -8,4 +8,14 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Pages\картинка.jpg" />
+    <None Remove="картинка.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Pages\картинка.jpg" />
+    <Resource Include="картинка.jpg" />
+  </ItemGroup>
+
 </Project>
